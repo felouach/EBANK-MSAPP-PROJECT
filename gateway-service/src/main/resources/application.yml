@@ -1,15 +1,30 @@
-#spring:
-#  cloud:
-#    gateway:
-#      server:
-#        webflux:
-#          routes:
-#            - id: r1
-#              uri: http://localhost:8056
-#              predicates:
-#                 Path=/customers/**
-#            - id: r2
-#              uri: http://localhost:8057
-#              predicates:
-#                Path=/accounts/**
-#
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: accounts
+              uri: lb://ebank-service
+              predicates:
+                - Path=/EBANK-SERVICE/**
+              filters:
+                - StripPrefix=1
+            - id: customers
+              uri: lb://customer-service
+              predicates:
+                - Path=/CUSTOMER-SERVICE/**
+              filters:
+                - StripPrefix=1
+            - id: chatbot
+              uri: lb://ebank-bot
+              predicates:
+                - Path=/EBANK-BOT/**
+              filters:
+                - StripPrefix=1
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: 'http://localhost:4200'
+                allowedMethods: [GET, POST, OPTIONS]
+                allowedHeaders: '*'

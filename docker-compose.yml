@@ -1,0 +1,47 @@
+x-eureka: &eureka
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
+
+services:
+  discovery-service:
+    build: ./discovery-service
+    restart: on-failure
+    ports:
+      - "127.0.0.1:8761:8761"
+
+  customer-service:
+    build: ./customer-service
+    restart: on-failure
+    environment: *eureka
+    depends_on: [discovery-service]
+
+  ebank-service:
+    build: ./ebank-service
+    restart: on-failure
+    environment: *eureka
+    depends_on: [discovery-service, customer-service]
+
+  ebank-bot:
+    build: ./ebank-bot
+    restart: on-failure
+    environment:
+      <<: *eureka
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:-}
+      SPRING_AI_MCP_CLIENT_STREAMABLE_HTTP_CONNECTIONS_CUSTOMER_URL: http://customer-service:8056
+      SPRING_AI_MCP_CLIENT_STREAMABLE_HTTP_CONNECTIONS_EBANK_URL: http://ebank-service:8057
+    depends_on: [discovery-service, customer-service, ebank-service]
+
+  gateway-service:
+    build: ./gateway-service
+    restart: on-failure
+    environment: *eureka
+    ports:
+      - "127.0.0.1:9999:9999"
+    depends_on: [discovery-service]
+
+  angular-front:
+    build: ./angular-front
+    restart: on-failure
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on: [gateway-service]
