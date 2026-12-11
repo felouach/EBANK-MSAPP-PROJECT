@@ -1,0 +1,121 @@
+{
+  "realm": "ebank",
+  "enabled": true,
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "client"
+      },
+      {
+        "name": "advisor"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ebank-angular",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8080/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "API audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "ebank-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "ebank-demo-tests",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "API audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "ebank-api",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "client1",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "client1@example.test",
+      "firstName": "client1",
+      "lastName": "Demo",
+      "realmRoles": [
+        "client"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Ebank-demo-2026!",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "client2",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "client2@example.test",
+      "firstName": "client2",
+      "lastName": "Demo",
+      "realmRoles": [
+        "client"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Ebank-demo-2026!",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "conseiller",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "conseiller@example.test",
+      "firstName": "conseiller",
+      "lastName": "Demo",
+      "realmRoles": [
+        "advisor"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Ebank-demo-2026!",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
