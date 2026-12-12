@@ -22,6 +22,18 @@ spring:
                 - Path=/EBANK-BOT/**
               filters:
                 - StripPrefix=1
+            - id: credit
+              uri: http://credit-service:8060
+              predicates:
+                - Path=/CREDIT/credits,/CREDIT/credits/**,/CREDIT/advisor/**,/CREDIT/telegram-link
+              filters:
+                - StripPrefix=1
+            - id: credit-notifications
+              uri: http://notification-service:8061
+              predicates:
+                - Path=/CREDIT/notifications
+              filters:
+                - StripPrefix=1
           globalcors:
             cors-configurations:
               '[/**]':
